@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/item.dart';
@@ -38,8 +38,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   /// Товар добавили/убрали в избранное на другом экране — обновляем список.
   void _onFavoritesChanged() {
-    if (mounted &&
-        context.read<AuthProvider>().status == AuthStatus.authenticated) {
+    if (mounted && context.read<AuthProvider>().status == AuthStatus.authenticated) {
       _reload();
     }
   }

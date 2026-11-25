@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -97,9 +97,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           tooltip: locale.t(visible ? 'hide_password' : 'show_password'),
           onPressed: _saving ? null : onToggle,
           icon: HugeIcon(
-            icon: visible
-                ? HugeIcons.strokeRoundedEyeOff
-                : HugeIcons.strokeRoundedEye,
+            icon: visible ? HugeIcons.strokeRoundedEyeOff : HugeIcons.strokeRoundedEye,
             color: AppColors.bodyText,
             size: 21,
           ),
@@ -167,8 +165,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          Text(description,
-              style: TextStyle(color: AppColors.bodyText, height: 1.4)),
+          Text(description, style: TextStyle(color: AppColors.bodyText, height: 1.4)),
           const SizedBox(height: 18),
           child,
         ],
@@ -190,9 +187,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           constraints: const BoxConstraints(maxWidth: 600),
           child: Form(
             key: _formKey,
-            autovalidateMode: _submitted
-                ? AutovalidateMode.onUserInteraction
-                : AutovalidateMode.disabled,
+            autovalidateMode: _submitted ? AutovalidateMode.onUserInteraction : AutovalidateMode.disabled,
             child: ListView(
               padding: const EdgeInsets.fromLTRB(18, 20, 18, 28),
               children: [
@@ -257,13 +252,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     controller: _oldPassword,
                     label: locale.t('current_password'),
                     visible: _showOldPassword,
-                    onToggle: () =>
-                        setState(() => _showOldPassword = !_showOldPassword),
+                    onToggle: () => setState(() => _showOldPassword = !_showOldPassword),
                     action: TextInputAction.next,
                     autofillHints: const [AutofillHints.password],
-                    validator: (value) => (value?.isEmpty ?? true)
-                        ? locale.t('required_field')
-                        : null,
+                    validator: (value) => (value?.isEmpty ?? true) ? locale.t('required_field') : null,
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -278,13 +270,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         controller: _newPassword,
                         label: locale.t('new_password'),
                         visible: _showNewPassword,
-                        onToggle: () => setState(
-                            () => _showNewPassword = !_showNewPassword),
+                        onToggle: () => setState(() => _showNewPassword = !_showNewPassword),
                         action: TextInputAction.next,
                         autofillHints: const [AutofillHints.newPassword],
-                        validator: (value) => (value?.isEmpty ?? true)
-                            ? locale.t('required_field')
-                            : null,
+                        validator: (value) => (value?.isEmpty ?? true) ? locale.t('required_field') : null,
                       ),
                       const SizedBox(height: 14),
                       _passwordField(
@@ -292,8 +281,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         controller: _confirmPassword,
                         label: locale.t('confirm_password'),
                         visible: _showConfirmPassword,
-                        onToggle: () => setState(
-                            () => _showConfirmPassword = !_showConfirmPassword),
+                        onToggle: () => setState(() => _showConfirmPassword = !_showConfirmPassword),
                         action: TextInputAction.done,
                         autofillHints: const [AutofillHints.newPassword],
                         validator: (value) {

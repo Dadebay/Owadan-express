@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -119,8 +119,7 @@ class _ReturnItemScreenState extends State<ReturnItemScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          Text(description,
-              style: TextStyle(color: AppColors.bodyText, height: 1.4)),
+          Text(description, style: TextStyle(color: AppColors.bodyText, height: 1.4)),
           const SizedBox(height: 18),
           child,
         ],
@@ -142,9 +141,7 @@ class _ReturnItemScreenState extends State<ReturnItemScreen> {
           constraints: const BoxConstraints(maxWidth: 600),
           child: Form(
             key: _formKey,
-            autovalidateMode: _submitted
-                ? AutovalidateMode.onUserInteraction
-                : AutovalidateMode.disabled,
+            autovalidateMode: _submitted ? AutovalidateMode.onUserInteraction : AutovalidateMode.disabled,
             child: ListView(
               padding: const EdgeInsets.fromLTRB(18, 20, 18, 28),
               children: [
@@ -220,11 +217,8 @@ class _ReturnItemScreenState extends State<ReturnItemScreen> {
                             size: 21,
                           ),
                         ),
-                        validator: (value) => (value?.trim().isEmpty ?? true)
-                            ? locale.t('required_field')
-                            : null,
-                        onFieldSubmitted: (_) =>
-                            FocusScope.of(context).nextFocus(),
+                        validator: (value) => (value?.trim().isEmpty ?? true) ? locale.t('required_field') : null,
+                        onFieldSubmitted: (_) => FocusScope.of(context).nextFocus(),
                       ),
                       const SizedBox(height: 8),
                       Align(
@@ -257,9 +251,7 @@ class _ReturnItemScreenState extends State<ReturnItemScreen> {
                     decoration: InputDecoration(
                       hintText: locale.t('return_reason_hint'),
                     ),
-                    validator: (value) => (value?.trim().isEmpty ?? true)
-                        ? locale.t('required_field')
-                        : null,
+                    validator: (value) => (value?.trim().isEmpty ?? true) ? locale.t('required_field') : null,
                   ),
                 ),
               ],

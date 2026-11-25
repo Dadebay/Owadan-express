@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 import '../theme/app_theme.dart';
@@ -38,11 +38,11 @@ class BarButtonState extends State<BarButton> {
           clipBehavior: Clip.none,
           children: [
             Material(
-              color: Colors.white.withOpacity(0.16),
+              color: Colors.white.withValues(alpha: 0.16),
               clipBehavior: Clip.antiAlias,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
-                side: BorderSide(color: Colors.white.withOpacity(0.24)),
+                side: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
               ),
               child: InkWell(
                 onTap: widget.onTap,

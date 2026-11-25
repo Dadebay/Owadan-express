@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -56,8 +56,7 @@ class _SearchScreenState extends State<SearchScreen> {
           curve: Curves.easeOutCubic,
           builder: (context, t, child) => Opacity(
             opacity: t,
-            child: Transform.translate(
-                offset: Offset(24 * (1 - t), 0), child: child),
+            child: Transform.translate(offset: Offset(24 * (1 - t), 0), child: child),
           ),
           child: Container(
             height: 44,

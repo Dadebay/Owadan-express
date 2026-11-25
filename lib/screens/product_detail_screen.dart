@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -93,8 +93,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     if (!mounted) return;
     setState(() => _isAddingToCart = false);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-          content: Text(ok ? locale.t('added_to_cart') : locale.t('error'))),
+      SnackBar(content: Text(ok ? locale.t('added_to_cart') : locale.t('error'))),
     );
     // Фото летит к значку корзины в нижнем меню.
     if (ok) CartFlyAnimation.runFromKey(fromKey: _addKey, image: item.image);
@@ -109,8 +108,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-            content: Text('${context.read<LocaleProvider>().t('error')}: $e')),
+        SnackBar(content: Text('${context.read<LocaleProvider>().t('error')}: $e')),
       );
     }
   }
@@ -138,8 +136,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       _reviewController.clear();
       setState(() {
         _reviewImages.clear();
-        _future = _catalogService
-            .getItem(widget.slug); // перезагружаем с новым отзывом
+        _future = _catalogService.getItem(widget.slug); // перезагружаем с новым отзывом
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(locale.t('review_thanks'))),
@@ -161,12 +158,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     await Share.share('${item.titleFor(lang)}\n$url');
   }
 
-  void _openFullScreenGallery(
-      BuildContext context, List<String> images, int initialIndex) {
+  void _openFullScreenGallery(BuildContext context, List<String> images, int initialIndex) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) =>
-            _FullScreenGallery(images: images, initialIndex: initialIndex),
+        builder: (_) => _FullScreenGallery(images: images, initialIndex: initialIndex),
         fullscreenDialog: true,
       ),
     );
@@ -186,8 +181,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           controller: controller,
           maxLines: 4,
           decoration: InputDecoration(
-            hintText:
-                '${locale.t('question_about_product')} «${item.titleFor(locale.language)}»',
+            hintText: '${locale.t('question_about_product')} «${item.titleFor(locale.language)}»',
           ),
         ),
         actions: [
@@ -206,8 +200,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     if (sent != true || controller.text.trim().isEmpty) return;
     if (!mounted) return;
     try {
-      await _messageService.sendMessage(controller.text.trim(),
-          productId: item.id);
+      await _messageService.sendMessage(controller.text.trim(), productId: item.id);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(locale.t('message_sent_to_admin'))),
@@ -249,27 +242,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           // Главное фото всегда идёт первым, затем — дополнительные (из
           // галереи "images"). Раньше, если у товара были доп. фото, главное
           // фото пропадало совсем — теперь оно всегда на первом месте.
-          final galleryImages =
-              item.images.map((e) => e.image).whereType<String>().toList();
+          final galleryImages = item.images.map((e) => e.image).whereType<String>().toList();
           final images = <String>[
             if (item.image != null) item.image!,
             ...galleryImages.where((url) => url != item.image),
           ];
 
           final description = item.descriptionFor(locale.language);
-          final descriptionText =
-              description == null ? '' : stripHtml(description);
+          final descriptionText = description == null ? '' : stripHtml(description);
           final price = item.displayPriceFor(_selectedSize);
           final listPrice = item.priceFor(_selectedSize);
-          final hasOldPrice = item.discountPriceFor(_selectedSize) != null &&
-              listPrice != null &&
-              item.discountPriceFor(_selectedSize) != listPrice;
-          final selectedSizeIndex = _selectedSize == null
-              ? null
-              : item.sizes.indexWhere((e) => e.id == _selectedSize!.id);
-          final selectedColorIndex = _selectedColor == null
-              ? null
-              : item.colors.indexWhere((e) => e.id == _selectedColor!.id);
+          final hasOldPrice = item.discountPriceFor(_selectedSize) != null && listPrice != null && item.discountPriceFor(_selectedSize) != listPrice;
+          final selectedSizeIndex = _selectedSize == null ? null : item.sizes.indexWhere((e) => e.id == _selectedSize!.id);
+          final selectedColorIndex = _selectedColor == null ? null : item.colors.indexWhere((e) => e.id == _selectedColor!.id);
 
           final scroll = CustomScrollView(
             slivers: [
@@ -290,10 +275,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       if (item.category != null) ...[
                         Text(
                           item.category!.titleFor(locale.language),
-                          style: TextStyle(
-                              fontFamily: 'Gilroy',
-                              fontSize: 13.5,
-                              color: AppColors.bodyText),
+                          style: TextStyle(fontFamily: 'Gilroy', fontSize: 13.5, color: AppColors.bodyText),
                         ),
                         const SizedBox(height: 4),
                       ],
@@ -335,13 +317,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             ),
                           // Есть ли на складе прямо сейчас: Nagt bar / Nagt ýok.
                           Text(
-                            item.inStock
-                                ? locale.t('stock_yes')
-                                : locale.t('stock_no'),
+                            item.inStock ? locale.t('stock_yes') : locale.t('stock_no'),
                             style: TextStyle(
-                              color: item.inStock
-                                  ? Colors.green.shade700
-                                  : AppColors.bodyText,
+                              color: item.inStock ? Colors.green.shade700 : AppColors.bodyText,
                               fontWeight: FontWeight.w600,
                               fontSize: 13.5,
                             ),
@@ -361,12 +339,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         DetailChipPicker(
                           labels: [for (final size in item.sizes) size.label],
                           selected: selectedSizeIndex,
-                          onSelected: (i) =>
-                              setState(() => _selectedSize = item.sizes[i]),
+                          onSelected: (i) => setState(() => _selectedSize = item.sizes[i]),
                         ),
                         const SizedBox(height: 8),
-                        DetailOptionLabel(
-                            '${locale.t('size')}: ${_selectedSize?.title ?? '—'}'),
+                        DetailOptionLabel('${locale.t('size')}: ${_selectedSize?.title ?? '—'}'),
                       ],
                       if (item.colors.isNotEmpty) ...[
                         const SizedBox(height: 20),
@@ -374,21 +350,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         DetailChipPicker(
                           labels: [for (final c in item.colors) c.title],
                           selected: selectedColorIndex,
-                          onSelected: (i) =>
-                              setState(() => _selectedColor = item.colors[i]),
+                          onSelected: (i) => setState(() => _selectedColor = item.colors[i]),
                         ),
                         const SizedBox(height: 8),
-                        DetailOptionLabel(
-                            '${locale.t('color')}: ${_selectedColor?.title ?? '—'}'),
+                        DetailOptionLabel('${locale.t('color')}: ${_selectedColor?.title ?? '—'}'),
                       ],
                       const SizedBox(height: 22),
                       // С этого места страница — стопка серых плиток.
                       DetailQuantityCard(
                         label: locale.t('quantity'),
                         value: _quantity,
-                        onMinus: _quantity > 1
-                            ? () => setState(() => _quantity--)
-                            : null,
+                        onMinus: _quantity > 1 ? () => setState(() => _quantity--) : null,
                         onPlus: () => setState(() => _quantity++),
                       ),
                       if (item.delivery != null) ...[
@@ -399,11 +371,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             children: [
                               Row(
                                 children: [
-                                  HugeIcon(
-                                      icon: HugeIcons
-                                          .strokeRoundedShippingTruck01,
-                                      size: 20,
-                                      color: AppColors.headingText),
+                                  HugeIcon(icon: HugeIcons.strokeRoundedShippingTruck01, size: 20, color: AppColors.headingText),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: Text(
@@ -422,11 +390,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               // Зелёный бейдж — подчёркивает, что карго уже в цене.
                               Row(
                                 children: [
-                                  const HugeIcon(
-                                      icon: HugeIcons
-                                          .strokeRoundedCheckmarkBadge01,
-                                      size: 17,
-                                      color: Color(0xFF2E7D32)),
+                                  const HugeIcon(icon: HugeIcons.strokeRoundedCheckmarkBadge01, size: 17, color: Color(0xFF2E7D32)),
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
@@ -457,9 +421,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       const SizedBox(height: 8),
                       TextButton.icon(
                         onPressed: () => _askAdmin(item),
-                        icon: const HugeIcon(
-                            icon: HugeIcons.strokeRoundedCustomerSupport,
-                            size: 18),
+                        icon: const HugeIcon(icon: HugeIcons.strokeRoundedCustomerSupport, size: 18),
                         label: Text(locale.t('contact_admin')),
                       ),
                       const SizedBox(height: 24),
@@ -477,8 +439,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             padding: const EdgeInsets.only(bottom: 10),
                             child: ReviewCard(
                               review: review,
-                              onOpenPhoto: (i) => _openFullScreenGallery(
-                                  context, review.images, i),
+                              onOpenPhoto: (i) => _openFullScreenGallery(context, review.images, i),
                             ),
                           ),
                       const SizedBox(height: 4),
@@ -492,8 +453,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         controller: _reviewController,
                         images: _reviewImages,
                         onPickImages: _pickReviewImages,
-                        onRemoveImage: (i) =>
-                            setState(() => _reviewImages.removeAt(i)),
+                        onRemoveImage: (i) => setState(() => _reviewImages.removeAt(i)),
                         submitting: _submittingReview,
                         onSubmit: _submitReview,
                       ),
@@ -514,8 +474,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 8),
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                             child: Row(
                               children: [
                                 Container(
@@ -530,10 +489,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 Expanded(
                                   child: Text(
                                     locale.t('you_may_also_like'),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium
-                                        ?.copyWith(fontWeight: FontWeight.bold),
+                                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                                   ),
                                 ),
                               ],
@@ -543,11 +499,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             height: 290,
                             child: ListView.separated(
                               scrollDirection: Axis.horizontal,
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 12),
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
                               itemCount: similar.length,
-                              separatorBuilder: (_, __) =>
-                                  const SizedBox(width: 12),
+                              separatorBuilder: (_, __) => const SizedBox(width: 12),
                               itemBuilder: (context, i) => SizedBox(
                                 width: 170,
                                 child: ProductCard(item: similar[i]),
@@ -576,11 +530,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 child: DetailStickyAddToCart(
                   key: _addKey,
                   added: context.watch<CartProvider>().containsSlug(item.slug),
-                  label: item.quantity < 1
-                      ? locale.t('out_of_stock')
-                      : (context.watch<CartProvider>().containsSlug(item.slug)
-                          ? locale.t('added_to_cart')
-                          : locale.t('add_to_cart')),
+                  label: item.quantity < 1 ? locale.t('out_of_stock') : (context.watch<CartProvider>().containsSlug(item.slug) ? locale.t('added_to_cart') : locale.t('add_to_cart')),
                   enabled: item.quantity >= 1,
                   busy: _isAddingToCart,
                   onTap: () => _addToCart(item),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -21,6 +21,7 @@ class ProductListScreen extends StatefulWidget {
   final String? search;
   final String? ordering;
   final bool onlyDiscounted;
+
   /// Страница «В наличии» — только товары с галочкой «Есть в наличии».
   final bool onlyInStock;
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 
@@ -45,12 +45,12 @@ class AuthPageLayout extends StatelessWidget {
                       const BoxDecoration(gradient: AppColors.softGradient),
                   child: Stack(
                     children: [
-                      Positioned(
+                      const Positioned(
                         right: -66,
                         top: -65,
                         child: _Halo(size: 226, opacity: 0.10),
                       ),
-                      Positioned(
+                      const Positioned(
                         left: -78,
                         bottom: -100,
                         child: _Halo(size: 188, opacity: 0.07),

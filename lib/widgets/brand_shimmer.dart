@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 
@@ -34,8 +34,8 @@ class _BrandShimmerState extends State<BrandShimmer>
 
   @override
   Widget build(BuildContext context) {
-    final base = AppColors.bodyText.withOpacity(0.28);
-    final highlight = AppColors.accent.withOpacity(0.95);
+    final base = AppColors.bodyText.withValues(alpha: 0.28);
+    final highlight = AppColors.accent.withValues(alpha: 0.95);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     Widget label(Color color) => Column(

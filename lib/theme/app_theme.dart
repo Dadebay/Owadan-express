@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Цвета взяты напрямую из css/style.css сайта owadanexpress.com.tm,
 /// а не подобраны на глаз — так интерфейс приложения совпадает с сайтом.

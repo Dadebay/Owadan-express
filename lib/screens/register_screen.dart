@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -50,9 +50,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       Navigator.of(context).pop(true);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-            content: Text(auth.errorMessage ??
-                context.read<LocaleProvider>().t('registration_failed'))),
+        SnackBar(content: Text(auth.errorMessage ?? context.read<LocaleProvider>().t('registration_failed'))),
       );
     }
   }
@@ -77,9 +75,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 icon: HugeIcons.strokeRoundedUser,
                 autofillHints: const [AutofillHints.username],
                 textInputAction: TextInputAction.next,
-                validator: (value) => value == null || value.trim().isEmpty
-                    ? locale.t('required_field')
-                    : null,
+                validator: (value) => value == null || value.trim().isEmpty ? locale.t('required_field') : null,
               ),
               const SizedBox(height: 18),
               AuthTextField(
@@ -92,9 +88,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 validator: (value) {
                   final email = value?.trim() ?? '';
                   if (email.isEmpty) return null; // необязательное поле
-                  return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)
-                      ? null
-                      : locale.t('invalid_email');
+                  return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email) ? null : locale.t('invalid_email');
                 },
               ),
               const SizedBox(height: 18),
@@ -120,9 +114,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 visibilityLabel: locale.t(
                   _passwordVisible ? 'hide_password' : 'show_password',
                 ),
-                validator: (value) => value == null || value.isEmpty
-                    ? locale.t('required_field')
-                    : null,
+                validator: (value) => value == null || value.isEmpty ? locale.t('required_field') : null,
               ),
               const SizedBox(height: 18),
               AuthTextField(
@@ -142,9 +134,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   if (value == null || value.isEmpty) {
                     return locale.t('required_field');
                   }
-                  return value == _password.text
-                      ? null
-                      : locale.t('passwords_dont_match');
+                  return value == _password.text ? null : locale.t('passwords_dont_match');
                 },
                 onFieldSubmitted: (_) {
                   if (!auth.isLoading) _submit();
@@ -171,9 +161,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     style: TextStyle(color: AppColors.bodyText, fontSize: 13),
                   ),
                   TextButton(
-                    onPressed: auth.isLoading
-                        ? null
-                        : () => Navigator.of(context).maybePop(),
+                    onPressed: auth.isLoading ? null : () => Navigator.of(context).maybePop(),
                     child: Text(locale.t('login_title')),
                   ),
                 ],

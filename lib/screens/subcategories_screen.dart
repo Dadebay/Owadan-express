@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -65,8 +65,7 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
   @override
   void initState() {
     super.initState();
-    _subcategoriesFuture =
-        _catalogService.getSubCategories(parentSlug: widget.parentSlug);
+    _subcategoriesFuture = _catalogService.getSubCategories(parentSlug: widget.parentSlug);
     _loadItemsPage(reset: true);
   }
 
@@ -137,11 +136,13 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
         _searchPage++;
       });
     } catch (_) {
-      if (mounted && id == _searchRequestId)
+      if (mounted && id == _searchRequestId) {
         setState(() => _searchHasMore = false);
+      }
     } finally {
-      if (mounted && id == _searchRequestId)
+      if (mounted && id == _searchRequestId) {
         setState(() => _searchLoading = false);
+      }
     }
   }
 
@@ -175,8 +176,7 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
 
   void _onSearchChanged(String value) {
     _searchDebounce?.cancel();
-    _searchDebounce =
-        Timer(const Duration(milliseconds: 400), () => _applySearch(value));
+    _searchDebounce = Timer(const Duration(milliseconds: 400), () => _applySearch(value));
   }
 
   void _applySearch(String value) {
@@ -223,10 +223,7 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
     return NotificationListener<ScrollNotification>(
       onNotification: (notification) {
         if (notification is ScrollStartNotification) _searchFocus.unfocus();
-        if (_searchHasMore &&
-            !_searchLoading &&
-            notification.metrics.pixels >=
-                notification.metrics.maxScrollExtent - 200) {
+        if (_searchHasMore && !_searchLoading && notification.metrics.pixels >= notification.metrics.maxScrollExtent - 200) {
           _loadSearchPage();
         }
         return false;
@@ -293,9 +290,7 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
               padding: const EdgeInsets.only(right: 12),
               child: BarButton(
                 tooltip: locale.t('search'),
-                icon: _searchOpen
-                    ? HugeIcons.strokeRoundedCancel01
-                    : HugeIcons.strokeRoundedSearch01,
+                icon: _searchOpen ? HugeIcons.strokeRoundedCancel01 : HugeIcons.strokeRoundedSearch01,
                 onTap: _toggleSearch,
               ),
             ),
@@ -307,38 +302,32 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
             RefreshIndicator(
               onRefresh: () async {
                 setState(() {
-                  _subcategoriesFuture = _catalogService.getSubCategories(
-                      parentSlug: widget.parentSlug);
+                  _subcategoriesFuture = _catalogService.getSubCategories(parentSlug: widget.parentSlug);
                 });
-                await Future.wait(
-                    [_subcategoriesFuture, _loadItemsPage(reset: true)]);
+                await Future.wait([_subcategoriesFuture, _loadItemsPage(reset: true)]);
               },
               child: NotificationListener<ScrollNotification>(
                 onNotification: (notification) {
-                  if (_hasMore &&
-                      !_isLoading &&
-                      notification.metrics.pixels >=
-                          notification.metrics.maxScrollExtent - 200) {
+                  if (_hasMore && !_isLoading && notification.metrics.pixels >= notification.metrics.maxScrollExtent - 200) {
                     _loadItemsPage();
                   }
                   return false;
                 },
                 child: CustomScrollView(
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                   slivers: [
                     // --- Подкатегории ---
                     SliverToBoxAdapter(
                       child: FutureBuilder<List<ProductCategory>>(
                         future: _subcategoriesFuture,
                         builder: (context, snapshot) {
-                          if (snapshot.connectionState ==
-                              ConnectionState.waiting) {
+                          if (snapshot.connectionState == ConnectionState.waiting) {
                             return const SubCategoriesSkeleton();
                           }
                           final subcategories = snapshot.data ?? [];
-                          if (subcategories.isEmpty)
+                          if (subcategories.isEmpty) {
                             return const SizedBox.shrink();
+                          }
                           // Равные плитки в два ряда: шесть подкатегорий ровно
                           // занимают экран, больше — прокрутка вбок. Читается как
                           // обычный текст: первый ряд слева направо, потом второй.
@@ -346,8 +335,7 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
                           return LayoutBuilder(
                             builder: (context, constraints) {
                               const gap = 8.0;
-                              final tileWidth =
-                                  (constraints.maxWidth - 32 - gap * 2) / 3;
+                              final tileWidth = (constraints.maxWidth - 32 - gap * 2) / 3;
 
                               Widget tile(ProductCategory sub) {
                                 final subTitle = sub.titleFor(locale.language);
@@ -371,8 +359,7 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
 
                               return SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
-                                padding:
-                                    const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                                padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                                 child: Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -381,8 +368,7 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
                                       Column(
                                         children: [
                                           tile(subcategories[c]),
-                                          if (c + columns <
-                                              subcategories.length) ...[
+                                          if (c + columns < subcategories.length) ...[
                                             const SizedBox(height: gap),
                                             tile(subcategories[c + columns]),
                                           ],
@@ -405,28 +391,17 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
                               child: _isLoading
                                   ? const ProductGridSkeleton()
                                   : Padding(
-                                      padding: const EdgeInsets.fromLTRB(
-                                          12, 20, 12, 40),
+                                      padding: const EdgeInsets.fromLTRB(12, 20, 12, 40),
                                       child: Column(
                                         children: [
-                                          Image.asset(
-                                              EmptyIllustrations.catalog,
-                                              width: 180,
-                                              height: 180,
-                                              excludeFromSemantics: true),
-                                          Text(locale.t('no_products_yet'),
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                  color: AppColors.headingText,
-                                                  fontSize: 20,
-                                                  fontWeight: FontWeight.w700)),
+                                          Image.asset(EmptyIllustrations.catalog, width: 180, height: 180, excludeFromSemantics: true),
+                                          Text(locale.t('no_products_yet'), textAlign: TextAlign.center, style: TextStyle(color: AppColors.headingText, fontSize: 20, fontWeight: FontWeight.w700)),
                                         ],
                                       ),
                                     ),
                             )
                           : SliverGrid(
-                              gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                                 mainAxisSpacing: 8,
                                 crossAxisSpacing: 8,
@@ -491,8 +466,7 @@ class _SubCategoryChipState extends State<_SubCategoryChip> {
       duration: const Duration(milliseconds: 120),
       curve: Curves.easeOutCubic,
       child: Material(
-        color:
-            AppColors.accent.withValues(alpha: AppColors.isDark ? 0.16 : 0.08),
+        color: AppColors.accent.withValues(alpha: AppColors.isDark ? 0.16 : 0.08),
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),

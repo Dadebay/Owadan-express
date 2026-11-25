@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -175,8 +175,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
           }
           final m = messages[index];
           final previous = index > 0 ? messages[index - 1] : null;
-          final showDate = m.createdDate != null &&
-              (previous?.createdDate == null || !_sameDay(previous!.createdDate!, m.createdDate!));
+          final showDate = m.createdDate != null && (previous?.createdDate == null || !_sameDay(previous!.createdDate!, m.createdDate!));
 
           return Column(
             children: [
@@ -399,7 +398,7 @@ class _Bubble extends StatelessWidget {
         border: isMine ? null : Border.all(color: AppColors.subtle),
         boxShadow: [
           BoxShadow(
-            color: (isMine ? AppColors.accent : AppColors.gradientEnd).withOpacity(isMine ? 0.20 : 0.06),
+            color: (isMine ? AppColors.accent : AppColors.gradientEnd).withValues(alpha: isMine ? 0.20 : 0.06),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -439,7 +438,7 @@ class _Bubble extends StatelessWidget {
                       time!,
                       style: TextStyle(
                         fontFamily: 'Gilroy',
-                        color: isMine ? Colors.white.withOpacity(0.8) : AppColors.bodyText,
+                        color: isMine ? Colors.white.withValues(alpha: 0.8) : AppColors.bodyText,
                         fontSize: 11,
                       ),
                     ),
@@ -459,7 +458,7 @@ class _Bubble extends StatelessWidget {
           Container(
             width: 30,
             height: 30,
-            decoration: BoxDecoration(color: AppColors.accent.withOpacity(0.14), shape: BoxShape.circle),
+            decoration: BoxDecoration(color: AppColors.accent.withValues(alpha: 0.14), shape: BoxShape.circle),
             child: const Center(
               child: HugeIcon(icon: HugeIcons.strokeRoundedCustomerSupport, size: 16, color: AppColors.accent),
             ),
@@ -544,9 +543,7 @@ class _Composer extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: active || sending ? AppColors.accent : AppColors.subtle,
                     shape: BoxShape.circle,
-                    boxShadow: active
-                        ? [BoxShadow(color: AppColors.accent.withOpacity(0.30), blurRadius: 12, offset: const Offset(0, 4))]
-                        : const [],
+                    boxShadow: active ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.30), blurRadius: 12, offset: const Offset(0, 4))] : const [],
                   ),
                   child: Material(
                     color: Colors.transparent,

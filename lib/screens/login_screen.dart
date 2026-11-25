@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -58,9 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.of(context).pop(true);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-            content: Text(auth.errorMessage ??
-                context.read<LocaleProvider>().t('login_failed'))),
+        SnackBar(content: Text(auth.errorMessage ?? context.read<LocaleProvider>().t('login_failed'))),
       );
     }
   }
@@ -81,11 +79,9 @@ class _LoginScreenState extends State<LoginScreen> {
     // отменил выбор Google-аккаунта, ничего показывать не нужно.
   }
 
-  Future<void> _submitYandex() =>
-      _submitVia('yandex', context.read<AuthProvider>().loginWithYandex);
+  Future<void> _submitYandex() => _submitVia('yandex', context.read<AuthProvider>().loginWithYandex);
 
-  Future<void> _submitApple() =>
-      _submitVia('apple', context.read<AuthProvider>().loginWithApple);
+  Future<void> _submitApple() => _submitVia('apple', context.read<AuthProvider>().loginWithApple);
 
   Future<void> _submitVia(String method, Future<bool> Function() login) async {
     final auth = context.read<AuthProvider>();
@@ -125,9 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
         ),
         actions: [
-          TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(locale.t('cancel'))),
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(locale.t('cancel'))),
           ElevatedButton(
             onPressed: () => Navigator.of(context).pop(controller.text.trim()),
             child: Text(locale.t('send')),
@@ -138,8 +132,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (email == null || email.isEmpty) return;
     if (!email.contains('@')) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(locale.t('invalid_email'))));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(locale.t('invalid_email'))));
       return;
     }
     try {
@@ -148,14 +141,11 @@ class _LoginScreenState extends State<LoginScreen> {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          icon:
-              const HugeIcon(icon: HugeIcons.strokeRoundedMailCheck, size: 40),
+          icon: const HugeIcon(icon: HugeIcons.strokeRoundedMailCheck, size: 40),
           title: Text(locale.t('check_email')),
           content: Text('${locale.t('reset_email_sent')} $email'),
           actions: [
-            TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(locale.t('ok'))),
+            TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(locale.t('ok'))),
           ],
         ),
       );
@@ -185,8 +175,7 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: Colors.white,
       side: const BorderSide(color: Color(0xFFDADCE0)),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      textStyle:
-          const TextStyle(fontFamily: 'Gilroy', fontWeight: FontWeight.w700),
+      textStyle: const TextStyle(fontFamily: 'Gilroy', fontWeight: FontWeight.w700),
     );
     final yandexStyle = OutlinedButton.styleFrom(
       minimumSize: const Size(0, 52),
@@ -194,13 +183,10 @@ class _LoginScreenState extends State<LoginScreen> {
       foregroundColor: AppColors.headingText,
       backgroundColor: AppColors.surface,
       side: BorderSide(
-        color: AppColors.isDark
-            ? const Color(0xFF493B54)
-            : const Color(0xFFE9E2ED),
+        color: AppColors.isDark ? const Color(0xFF493B54) : const Color(0xFFE9E2ED),
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      textStyle:
-          const TextStyle(fontFamily: 'Gilroy', fontWeight: FontWeight.w700),
+      textStyle: const TextStyle(fontFamily: 'Gilroy', fontWeight: FontWeight.w700),
     );
 
     return AuthPageLayout(
@@ -219,9 +205,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 icon: HugeIcons.strokeRoundedUser,
                 autofillHints: const [AutofillHints.username],
                 textInputAction: TextInputAction.next,
-                validator: (value) => value == null || value.trim().isEmpty
-                    ? locale.t('required_field')
-                    : null,
+                validator: (value) => value == null || value.trim().isEmpty ? locale.t('required_field') : null,
               ),
               const SizedBox(height: 18),
               AuthTextField(
@@ -237,9 +221,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 visibilityLabel: locale.t(
                   _passwordVisible ? 'hide_password' : 'show_password',
                 ),
-                validator: (value) => value == null || value.isEmpty
-                    ? locale.t('required_field')
-                    : null,
+                validator: (value) => value == null || value.isEmpty ? locale.t('required_field') : null,
                 onFieldSubmitted: (_) {
                   if (!auth.isLoading) _submit();
                 },
@@ -299,9 +281,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: auth.isLoading ? null : _submitYandex,
                 icon: ClipOval(
                   child: Image.asset(
-                    locale.language == 'ru'
-                        ? 'assets/branding/yandex_ru.png'
-                        : 'assets/branding/yandex_en.png',
+                    locale.language == 'ru' ? 'assets/branding/yandex_ru.png' : 'assets/branding/yandex_en.png',
                     width: 23,
                     height: 23,
                     fit: BoxFit.cover,

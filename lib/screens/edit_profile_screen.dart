@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
@@ -123,13 +123,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final user = context.watch<AuthProvider>().currentUser;
     final fullName = '${_firstName.text} ${_lastName.text}'.trim();
     final shownName = fullName.isNotEmpty ? fullName : (user?.username ?? '');
-    final initials = fullName.isEmpty
-        ? ''
-        : fullName
-            .split(RegExp(r'\s+'))
-            .take(2)
-            .map((w) => String.fromCharCode(w.runes.first).toUpperCase())
-            .join();
+    final initials = fullName.isEmpty ? '' : fullName.split(RegExp(r'\s+')).take(2).map((w) => String.fromCharCode(w.runes.first).toUpperCase()).join();
     final canSave = _dirty && !_emailInvalid && !_saving;
     final noEmail = _email.text.trim().isEmpty;
 
@@ -171,9 +165,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     width: 92,
                     height: 92,
                     decoration: BoxDecoration(
-                      color: AppColors.accent.withOpacity(0.12),
+                      color: AppColors.accent.withValues(alpha: 0.12),
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.accent.withOpacity(0.25), width: 2),
+                      border: Border.all(color: AppColors.accent.withValues(alpha: 0.25), width: 2),
                     ),
                     child: Center(
                       child: AnimatedSwitcher(
@@ -231,16 +225,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: AppColors.danger.withOpacity(0.10),
+                          color: AppColors.danger.withValues(alpha: 0.10),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const HugeIcon(
-                                icon: HugeIcons.strokeRoundedInformationCircle,
-                                color: AppColors.danger,
-                                size: 22),
+                            const HugeIcon(icon: HugeIcons.strokeRoundedInformationCircle, color: AppColors.danger, size: 22),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(
@@ -349,7 +340,7 @@ class _FormSection extends StatelessWidget {
             border: Border.all(color: AppColors.subtle),
             boxShadow: [
               BoxShadow(
-                color: AppColors.gradientEnd.withOpacity(0.06),
+                color: AppColors.gradientEnd.withValues(alpha: 0.06),
                 blurRadius: 14,
                 offset: const Offset(0, 5),
               ),
@@ -394,9 +385,7 @@ class _SaveButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: active ? AppColors.accent : AppColors.subtle,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: active
-            ? [BoxShadow(color: AppColors.accent.withOpacity(0.28), blurRadius: 14, offset: const Offset(0, 5))]
-            : const [],
+        boxShadow: active ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.28), blurRadius: 14, offset: const Offset(0, 5))] : const [],
       ),
       child: Material(
         color: Colors.transparent,

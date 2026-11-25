@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -29,7 +29,7 @@ class _Stars extends StatelessWidget {
           Icon(
             Icons.star_rounded,
             size: size,
-            color: i <= value.round() ? _starColor : AppColors.bodyText.withOpacity(0.25),
+            color: i <= value.round() ? _starColor : AppColors.bodyText.withValues(alpha: 0.25),
           ),
       ],
     );
@@ -60,7 +60,7 @@ class ReviewsHeader extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
               decoration: BoxDecoration(
-                color: AppColors.accent.withOpacity(0.12),
+                color: AppColors.accent.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
@@ -114,7 +114,7 @@ class ReviewEmptyCard extends StatelessWidget {
       decoration: BoxDecoration(color: AppColors.subtle, borderRadius: BorderRadius.circular(20)),
       child: Column(
         children: [
-          HugeIcon(icon: HugeIcons.strokeRoundedComment01, size: 30, color: AppColors.bodyText.withOpacity(0.6)),
+          HugeIcon(icon: HugeIcons.strokeRoundedComment01, size: 30, color: AppColors.bodyText.withValues(alpha: 0.6)),
           const SizedBox(height: 8),
           Text(
             text,
@@ -155,7 +155,7 @@ class ReviewCard extends StatelessWidget {
               Container(
                 width: 40,
                 height: 40,
-                decoration: BoxDecoration(color: AppColors.accent.withOpacity(0.14), shape: BoxShape.circle),
+                decoration: BoxDecoration(color: AppColors.accent.withValues(alpha: 0.14), shape: BoxShape.circle),
                 child: Center(
                   child: Text(
                     initial,
@@ -278,7 +278,7 @@ class ReviewForm extends StatelessWidget {
                       child: Icon(
                         Icons.star_rounded,
                         size: 36,
-                        color: i <= rating ? _starColor : AppColors.bodyText.withOpacity(0.25),
+                        color: i <= rating ? _starColor : AppColors.bodyText.withValues(alpha: 0.25),
                       ),
                     ),
                   ),

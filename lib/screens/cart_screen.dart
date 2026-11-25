@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -44,11 +44,7 @@ class _CartScreenState extends State<CartScreen> {
     setState(() => _applyingCoupon = false);
     final cart = context.read<CartProvider>();
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-          content: Text(ok
-              ? context.read<LocaleProvider>().t('coupon_applied')
-              : (cart.errorMessage ??
-                  context.read<LocaleProvider>().t('coupon_error')))),
+      SnackBar(content: Text(ok ? context.read<LocaleProvider>().t('coupon_applied') : (cart.errorMessage ?? context.read<LocaleProvider>().t('coupon_error')))),
     );
   }
 
@@ -74,8 +70,7 @@ class _CartScreenState extends State<CartScreen> {
 
     if (auth.status != AuthStatus.authenticated) {
       return Scaffold(
-        appBar: GradientAppBar(
-            title: Text(locale.t('cart_title')), centerTitle: true),
+        appBar: GradientAppBar(title: Text(locale.t('cart_title')), centerTitle: true),
         body: IllustratedEmptyState(
           image: EmptyIllustrations.cart,
           title: locale.t('cart_empty'),
@@ -91,8 +86,7 @@ class _CartScreenState extends State<CartScreen> {
     final cart = context.watch<CartProvider>();
 
     return Scaffold(
-      appBar: GradientAppBar(
-          title: Text(locale.t('cart_title')), centerTitle: true),
+      appBar: GradientAppBar(title: Text(locale.t('cart_title')), centerTitle: true),
       body: cart.isLoading && cart.items.isEmpty
           ? const _CartSkeleton()
           : cart.items.isEmpty
@@ -132,8 +126,7 @@ class _CartScreenState extends State<CartScreen> {
         borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
         boxShadow: [
           BoxShadow(
-            color:
-                Colors.black.withValues(alpha: AppColors.isDark ? 0.35 : 0.08),
+            color: Colors.black.withValues(alpha: AppColors.isDark ? 0.35 : 0.08),
             blurRadius: 20,
             offset: const Offset(0, -6),
           ),
@@ -150,9 +143,7 @@ class _CartScreenState extends State<CartScreen> {
                 width: 36,
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 10),
-                decoration: BoxDecoration(
-                    color: AppColors.subtle,
-                    borderRadius: BorderRadius.circular(2)),
+                decoration: BoxDecoration(color: AppColors.subtle, borderRadius: BorderRadius.circular(2)),
               ),
               // --- купон ---
               GestureDetector(
@@ -168,24 +159,17 @@ class _CartScreenState extends State<CartScreen> {
                         borderRadius: BorderRadius.circular(11),
                       ),
                       child: const Center(
-                        child: HugeIcon(
-                            icon: HugeIcons.strokeRoundedDiscount,
-                            size: 18,
-                            color: AppColors.accent),
+                        child: HugeIcon(icon: HugeIcons.strokeRoundedDiscount, size: 18, color: AppColors.accent),
                       ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        couponApplied
-                            ? '${locale.t('coupon_applied')} · ${cart.appliedCouponCode}'
-                            : locale.t('promo_code'),
+                        couponApplied ? '${locale.t('coupon_applied')} · ${cart.appliedCouponCode}' : locale.t('promo_code'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: couponApplied
-                              ? AppColors.success
-                              : AppColors.headingText,
+                          color: couponApplied ? AppColors.success : AppColors.headingText,
                           fontWeight: FontWeight.w600,
                           fontSize: 14,
                         ),
@@ -194,10 +178,7 @@ class _CartScreenState extends State<CartScreen> {
                     AnimatedRotation(
                       turns: open ? 0.5 : 0,
                       duration: AppMotion.duration(context, AppMotion.standard),
-                      child: HugeIcon(
-                          icon: HugeIcons.strokeRoundedArrowDown01,
-                          size: 20,
-                          color: AppColors.bodyText),
+                      child: HugeIcon(icon: HugeIcons.strokeRoundedArrowDown01, size: 20, color: AppColors.bodyText),
                     ),
                   ],
                 ),
@@ -227,20 +208,15 @@ class _CartScreenState extends State<CartScreen> {
                               height: 44,
                               child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 18),
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12)),
+                                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 ),
-                                onPressed:
-                                    _applyingCoupon ? null : _applyCoupon,
+                                onPressed: _applyingCoupon ? null : _applyCoupon,
                                 child: _applyingCoupon
                                     ? const SizedBox(
                                         width: 18,
                                         height: 18,
-                                        child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            color: Colors.white),
+                                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                                       )
                                     : Text(locale.t('apply')),
                               ),
@@ -258,18 +234,11 @@ class _CartScreenState extends State<CartScreen> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(locale.t('total'),
-                      style: TextStyle(
-                          color: AppColors.bodyText,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600)),
+                  Text(locale.t('total'), style: TextStyle(color: AppColors.bodyText, fontSize: 15, fontWeight: FontWeight.w600)),
                   const Spacer(),
                   Text(
                     '${cart.total} ТМТ',
-                    style: TextStyle(
-                        color: AppColors.headingText,
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800),
+                    style: TextStyle(color: AppColors.headingText, fontSize: 22, fontWeight: FontWeight.w800),
                   ),
                 ],
               ),
@@ -306,27 +275,16 @@ class _RoundCheck extends StatelessWidget {
       height: 24,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected
-            ? AppColors.accent
-            : (onPhoto ? Colors.white.withValues(alpha: 0.92) : null),
-        border: selected
-            ? Border.all(color: Colors.white, width: onPhoto ? 1.5 : 0)
-            : Border.all(
-                color: AppColors.bodyText.withValues(alpha: 0.5), width: 1.6),
-        boxShadow: onPhoto
-            ? const [BoxShadow(color: Color(0x33000000), blurRadius: 6)]
-            : null,
+        color: selected ? AppColors.accent : (onPhoto ? Colors.white.withValues(alpha: 0.92) : null),
+        border: selected ? Border.all(color: Colors.white, width: onPhoto ? 1.5 : 0) : Border.all(color: AppColors.bodyText.withValues(alpha: 0.5), width: 1.6),
+        boxShadow: onPhoto ? const [BoxShadow(color: Color(0x33000000), blurRadius: 6)] : null,
       ),
       child: AnimatedScale(
         scale: selected ? 1 : 0,
         duration: AppMotion.duration(context, AppMotion.fast),
         curve: Curves.easeOutBack,
         child: const Center(
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedTick02,
-              size: 14,
-              color: Colors.white,
-              strokeWidth: 2.6),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedTick02, size: 14, color: Colors.white, strokeWidth: 2.6),
         ),
       ),
     );
@@ -334,8 +292,7 @@ class _RoundCheck extends StatelessWidget {
 }
 
 class _CheckoutButton extends StatelessWidget {
-  const _CheckoutButton(
-      {required this.label, required this.enabled, required this.onTap});
+  const _CheckoutButton({required this.label, required this.enabled, required this.onTap});
 
   final String label;
   final bool enabled;
@@ -374,17 +331,11 @@ class _CheckoutButton extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700),
+                    style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700),
                   ),
                 ),
                 const SizedBox(width: 8),
-                const HugeIcon(
-                    icon: HugeIcons.strokeRoundedArrowRight01,
-                    size: 20,
-                    color: Colors.white),
+                const HugeIcon(icon: HugeIcons.strokeRoundedArrowRight01, size: 20, color: Colors.white),
               ],
             ),
           ),
@@ -395,11 +346,7 @@ class _CheckoutButton extends StatelessWidget {
 }
 
 class _CartItemCard extends StatelessWidget {
-  const _CartItemCard(
-      {super.key,
-      required this.cartItem,
-      required this.cart,
-      required this.locale});
+  const _CartItemCard({super.key, required this.cartItem, required this.cart, required this.locale});
 
   final CartItem cartItem;
   final CartProvider cart;
@@ -412,19 +359,14 @@ class _CartItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = cart.selectedIds.contains(cartItem.id);
     final variants = [
-      if (cartItem.selectSize != null)
-        '${locale.t('size')}: ${cartItem.selectSize}',
-      if (cartItem.selectColor != null)
-        '${locale.t('color')}: ${cartItem.selectColor}',
+      if (cartItem.selectSize != null) '${locale.t('size')}: ${cartItem.selectSize}',
+      if (cartItem.selectColor != null) '${locale.t('color')}: ${cartItem.selectColor}',
     ];
     final total = cartItem.totalPrice;
-    final unit = total != null && cartItem.quantity > 1
-        ? (total / cartItem.quantity).round()
-        : null;
+    final unit = total != null && cartItem.quantity > 1 ? (total / cartItem.quantity).round() : null;
 
     void openProduct() => Navigator.of(context).push(
-          MaterialPageRoute(
-              builder: (_) => ProductDetailScreen(slug: cartItem.item.slug)),
+          MaterialPageRoute(builder: (_) => ProductDetailScreen(slug: cartItem.item.slug)),
         );
 
     return AnimatedContainer(
@@ -435,15 +377,12 @@ class _CartItemCard extends StatelessWidget {
         color: AppColors.card,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: selected
-              ? AppColors.accent.withValues(alpha: 0.5)
-              : AppColors.subtle,
+          color: selected ? AppColors.accent.withValues(alpha: 0.5) : AppColors.subtle,
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.gradientEnd
-                .withValues(alpha: AppColors.isDark ? 0.0 : 0.07),
+            color: AppColors.gradientEnd.withValues(alpha: AppColors.isDark ? 0.0 : 0.07),
             blurRadius: 14,
             offset: const Offset(0, 5),
           ),
@@ -555,9 +494,7 @@ class _CartItemCard extends StatelessWidget {
                     Wrap(
                       spacing: 6,
                       runSpacing: 4,
-                      children: [
-                        for (final v in variants) _VariantChip(text: v)
-                      ],
+                      children: [for (final v in variants) _VariantChip(text: v)],
                     ),
                   ],
                   const Spacer(),
@@ -575,10 +512,7 @@ class _CartItemCard extends StatelessWidget {
                                 '$unit ТМТ × ${cartItem.quantity}',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                    fontFamily: 'Gilroy',
-                                    color: AppColors.bodyText,
-                                    fontSize: 11.5),
+                                style: TextStyle(fontFamily: 'Gilroy', color: AppColors.bodyText, fontSize: 11.5),
                               ),
                             FittedBox(
                               fit: BoxFit.scaleDown,
@@ -597,8 +531,7 @@ class _CartItemCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      _QuantityStepper(
-                          cartItem: cartItem, cart: cart, locale: locale),
+                      _QuantityStepper(cartItem: cartItem, cart: cart, locale: locale),
                     ],
                   ),
                 ],
@@ -673,18 +606,14 @@ class _VariantChip extends StatelessWidget {
         text,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-            color: AppColors.bodyText,
-            fontSize: 11.5,
-            fontWeight: FontWeight.w600),
+        style: TextStyle(color: AppColors.bodyText, fontSize: 11.5, fontWeight: FontWeight.w600),
       ),
     );
   }
 }
 
 class _QuantityStepper extends StatelessWidget {
-  const _QuantityStepper(
-      {required this.cartItem, required this.cart, required this.locale});
+  const _QuantityStepper({required this.cartItem, required this.cart, required this.locale});
 
   final CartItem cartItem;
   final CartProvider cart;
@@ -705,26 +634,20 @@ class _QuantityStepper extends StatelessWidget {
           _StepButton(
             tooltip: locale.t('decrease'),
             icon: HugeIcons.strokeRoundedMinusSign,
-            onTap: canDecrease
-                ? () => cart.updateQuantity(cartItem.id, cartItem.quantity - 1)
-                : null,
+            onTap: canDecrease ? () => cart.updateQuantity(cartItem.id, cartItem.quantity - 1) : null,
           ),
           SizedBox(
             width: 28,
             child: Text(
               '${cartItem.quantity}',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: AppColors.headingText,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 14),
+              style: TextStyle(color: AppColors.headingText, fontWeight: FontWeight.w800, fontSize: 14),
             ),
           ),
           _StepButton(
             tooltip: locale.t('increase'),
             icon: HugeIcons.strokeRoundedAdd01,
-            onTap: () =>
-                cart.updateQuantity(cartItem.id, cartItem.quantity + 1),
+            onTap: () => cart.updateQuantity(cartItem.id, cartItem.quantity + 1),
             filled: true,
           ),
         ],
@@ -734,11 +657,7 @@ class _QuantityStepper extends StatelessWidget {
 }
 
 class _StepButton extends StatelessWidget {
-  const _StepButton(
-      {required this.tooltip,
-      required this.icon,
-      required this.onTap,
-      this.filled = false});
+  const _StepButton({required this.tooltip, required this.icon, required this.onTap, this.filled = false});
 
   final String tooltip;
   final List<List<dynamic>> icon;

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -490,9 +490,9 @@ class _AdminOrderCardState extends State<_AdminOrderCard> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        HugeIcon(icon: HugeIcons.strokeRoundedMapPin, size: 16, color: AppColors.accent),
+                        const HugeIcon(icon: HugeIcons.strokeRoundedMapPin, size: 16, color: AppColors.accent),
                         const SizedBox(width: 4),
-                        Text(locale.t('open_on_map'), style: TextStyle(color: AppColors.accent, fontSize: 13, fontWeight: FontWeight.w700)),
+                        Text(locale.t('open_on_map'), style: const TextStyle(color: AppColors.accent, fontSize: 13, fontWeight: FontWeight.w700)),
                       ],
                     ),
                   ),

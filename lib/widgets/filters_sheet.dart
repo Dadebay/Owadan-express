@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
@@ -170,7 +170,7 @@ class _FiltersSheetContentState extends State<_FiltersSheetContent> {
               padding: const EdgeInsets.fromLTRB(20, 16, 14, 8),
               child: Row(
                 children: [
-                  _SectionIcon(icon: HugeIcons.strokeRoundedFilterHorizontal),
+                  const _SectionIcon(icon: HugeIcons.strokeRoundedFilterHorizontal),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
@@ -194,7 +194,7 @@ class _FiltersSheetContentState extends State<_FiltersSheetContent> {
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(horizontal: 14),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                          backgroundColor: AppColors.accent.withOpacity(0.10),
+                          backgroundColor: AppColors.accent.withValues(alpha: 0.10),
                         ),
                         child: Text(
                           locale.t('reset'),
@@ -253,7 +253,7 @@ class _FiltersSheetContentState extends State<_FiltersSheetContent> {
                           width: 12,
                           height: 2,
                           decoration: BoxDecoration(
-                            color: AppColors.bodyText.withOpacity(0.5),
+                            color: AppColors.bodyText.withValues(alpha: 0.5),
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -319,7 +319,7 @@ class _FiltersSheetContentState extends State<_FiltersSheetContent> {
                                   constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
                                   padding: const EdgeInsets.symmetric(horizontal: 6),
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.24),
+                                    color: Colors.white.withValues(alpha: 0.24),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Center(
@@ -357,7 +357,7 @@ class _SectionIcon extends StatelessWidget {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: AppColors.accent.withOpacity(0.12),
+          color: AppColors.accent.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(13),
         ),
         child: Center(child: HugeIcon(icon: icon, color: AppColors.accent, size: 21)),
@@ -517,7 +517,7 @@ class _OptionChip extends StatelessWidget {
             color: selected ? AppColors.accent : AppColors.subtle,
             borderRadius: BorderRadius.circular(13),
             boxShadow: selected
-                ? [BoxShadow(color: AppColors.accent.withOpacity(0.30), blurRadius: 10, offset: const Offset(0, 4))]
+                ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.30), blurRadius: 10, offset: const Offset(0, 4))]
                 : const [],
           ),
           child: Row(

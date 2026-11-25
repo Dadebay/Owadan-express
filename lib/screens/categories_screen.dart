@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -46,8 +46,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         title: Text(locale.t('categories_title')),
         actions: [
           IconButton(
-            tooltip:
-                locale.t(_gridView ? 'view_as_list' : 'view_as_grid'),
+            tooltip: locale.t(_gridView ? 'view_as_list' : 'view_as_grid'),
             onPressed: () => setState(() => _gridView = !_gridView),
             icon: AnimatedSwitcher(
               duration: const Duration(milliseconds: 220),
@@ -62,9 +61,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               // Показываем вид, на который переключит нажатие.
               child: HugeIcon(
                 key: ValueKey(_gridView),
-                icon: _gridView
-                    ? HugeIcons.strokeRoundedLeftToRightListBullet
-                    : HugeIcons.strokeRoundedGridView,
+                icon: _gridView ? HugeIcons.strokeRoundedLeftToRightListBullet : HugeIcons.strokeRoundedGridView,
                 color: Colors.white,
                 size: 23,
               ),
@@ -132,8 +129,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 ? GridView.builder(
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       mainAxisSpacing: 14,
                       crossAxisSpacing: 14,
@@ -219,8 +215,7 @@ class _CategoryListTileState extends State<_CategoryListTile> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = _CategoryCardState
-        ._fallbacks[widget.variant % _CategoryCardState._fallbacks.length];
+    final colors = _CategoryCardState._fallbacks[widget.variant % _CategoryCardState._fallbacks.length];
     final tint = colors.first;
 
     return AnimatedScale(
@@ -268,10 +263,8 @@ class _CategoryListTileState extends State<_CategoryListTile> {
                       // прокрутке пересчитывается только сдвиг.
                       child: ValueListenableBuilder<double>(
                         valueListenable: shift,
-                        child: _CategoryImage(
-                            image: widget.image, colors: colors),
-                        builder: (context, value, child) =>
-                            Transform.translate(
+                        child: _CategoryImage(image: widget.image, colors: colors),
+                        builder: (context, value, child) => Transform.translate(
                           offset: Offset(0, value),
                           child: child,
                         ),
@@ -318,8 +311,7 @@ class _CategoryListTileState extends State<_CategoryListTile> {
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.22),
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.28)),
+                              border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                             ),
                             child: const Center(
                               child: HugeIcon(
@@ -357,8 +349,7 @@ class _ScrollDrift extends StatefulWidget {
 
   final ScrollController controller;
   final double range;
-  final Widget Function(BuildContext context, ValueListenable<double> shift)
-      builder;
+  final Widget Function(BuildContext context, ValueListenable<double> shift) builder;
 
   @override
   State<_ScrollDrift> createState() => _ScrollDriftState();
@@ -481,11 +472,9 @@ class _CategoryCardState extends State<_CategoryCard> {
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.22),
                       borderRadius: BorderRadius.circular(11),
-                      border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.28)),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                     ),
-                    child: const Icon(Icons.arrow_outward_rounded,
-                        color: Colors.white, size: 18),
+                    child: const Icon(Icons.arrow_outward_rounded, color: Colors.white, size: 18),
                   ),
                 ),
                 Positioned(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 
@@ -86,7 +86,7 @@ class _AppFieldState extends State<AppField> {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: tint.withOpacity(0.12),
+              color: tint.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(11),
             ),
             child: Center(child: HugeIcon(icon: widget.icon, color: tint, size: 19)),

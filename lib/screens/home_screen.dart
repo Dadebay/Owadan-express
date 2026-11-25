@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -286,9 +286,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: _recommended.isEmpty
                       ? const ProductGridSkeleton(count: 4)
                       : const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Center(child: CircularProgressIndicator()),
-                  ),
+                          padding: EdgeInsets.all(16),
+                          child: Center(child: CircularProgressIndicator()),
+                        ),
                 ),
               ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),

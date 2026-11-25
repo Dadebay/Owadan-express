@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Слой, который поднимается поверх страницы, пока идёт поиск: верхний край
 /// ползёт от низа страницы до панели, когда [open] становится true, и опускается

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -693,7 +693,7 @@ class DetailQuantityCard extends StatelessWidget {
               child: HugeIcon(
                 icon: icon,
                 size: 18,
-                color: onTap == null ? AppColors.bodyText.withOpacity(0.4) : AppColors.headingText,
+                color: onTap == null ? AppColors.bodyText.withValues(alpha: 0.4) : AppColors.headingText,
               ),
             ),
           ),
@@ -779,7 +779,7 @@ class DetailStickyAddToCart extends StatelessWidget {
         color: !enabled
             ? AppColors.subtle
             : showAdded
-                ? AppColors.accent.withOpacity(0.12)
+                ? AppColors.accent.withValues(alpha: 0.12)
                 : AppColors.accent,
         borderRadius: BorderRadius.circular(_height / 2),
         border: Border.all(
@@ -787,7 +787,7 @@ class DetailStickyAddToCart extends StatelessWidget {
           width: 1.5,
         ),
         boxShadow: enabled && !showAdded
-            ? [BoxShadow(color: AppColors.accent.withOpacity(0.28), blurRadius: 16, offset: const Offset(0, 6))]
+            ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.28), blurRadius: 16, offset: const Offset(0, 6))]
             : const [],
       ),
       child: Material(

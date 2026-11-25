@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart' show CupertinoSwitch;
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoSwitch;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
@@ -92,9 +92,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     try {
       AppOrder order;
       if (_addingNew) {
-        if (_streetController.text.trim().isEmpty ||
-            _countryController.text.trim().isEmpty ||
-            _phoneController.text.trim().isEmpty) {
+        if (_streetController.text.trim().isEmpty || _countryController.text.trim().isEmpty || _phoneController.text.trim().isEmpty) {
           HapticFeedback.mediumImpact();
           setState(() {
             _error = locale.t('checkout_required_fields');
@@ -350,7 +348,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           child: Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
-                              color: AppColors.danger.withOpacity(0.10),
+                              color: AppColors.danger.withValues(alpha: 0.10),
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Row(
@@ -402,7 +400,7 @@ class _SectionTitle extends StatelessWidget {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: AppColors.accent.withOpacity(0.11),
+            color: AppColors.accent.withValues(alpha: 0.11),
             borderRadius: BorderRadius.circular(11),
           ),
           child: Center(child: HugeIcon(icon: icon, color: AppColors.brand, size: 19)),
@@ -448,7 +446,7 @@ class _OrderSummary extends StatelessWidget {
         border: Border.all(color: AppColors.subtle),
         boxShadow: [
           BoxShadow(
-            color: AppColors.gradientEnd.withOpacity(0.07),
+            color: AppColors.gradientEnd.withValues(alpha: 0.07),
             blurRadius: 14,
             offset: const Offset(0, 5),
           ),
@@ -491,7 +489,7 @@ class _OrderSummary extends StatelessWidget {
                       height: size,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.accent.withOpacity(0.12),
+                        color: AppColors.accent.withValues(alpha: 0.12),
                         border: Border.all(color: AppColors.card, width: 2.5),
                       ),
                       child: Center(
@@ -534,7 +532,7 @@ class _OrderSummary extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: AppColors.accent.withOpacity(0.12),
+                        color: AppColors.accent.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
@@ -593,7 +591,7 @@ class _AddressCard extends StatelessWidget {
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
-        color: selected ? AppColors.accent.withOpacity(AppColors.isDark ? 0.14 : 0.06) : AppColors.card,
+        color: selected ? AppColors.accent.withValues(alpha: AppColors.isDark ? 0.14 : 0.06) : AppColors.card,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: selected ? AppColors.accent : AppColors.subtle,
@@ -638,7 +636,7 @@ class _AddressCard extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                color: AppColors.accent.withOpacity(0.12),
+                                color: AppColors.accent.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -705,7 +703,7 @@ class _NewAddressCard extends StatelessWidget {
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
-        color: open ? AppColors.accent.withOpacity(AppColors.isDark ? 0.14 : 0.06) : AppColors.card,
+        color: open ? AppColors.accent.withValues(alpha: AppColors.isDark ? 0.14 : 0.06) : AppColors.card,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: open ? AppColors.accent : AppColors.subtle,
@@ -778,7 +776,7 @@ class _RadioDot extends StatelessWidget {
         shape: BoxShape.circle,
         color: selected ? AppColors.accent : Colors.transparent,
         border: Border.all(
-          color: selected ? AppColors.accent : AppColors.bodyText.withOpacity(0.5),
+          color: selected ? AppColors.accent : AppColors.bodyText.withValues(alpha: 0.5),
           width: 1.6,
         ),
       ),
@@ -819,7 +817,7 @@ class _BottomBar extends StatelessWidget {
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(AppColors.isDark ? 0.35 : 0.08),
+            color: Colors.black.withValues(alpha: AppColors.isDark ? 0.35 : 0.08),
             blurRadius: 20,
             offset: const Offset(0, -6),
           ),
@@ -856,7 +854,7 @@ class _BottomBar extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.accent.withOpacity(0.28),
+                    color: AppColors.accent.withValues(alpha: 0.28),
                     blurRadius: 14,
                     offset: const Offset(0, 5),
                   ),
@@ -944,7 +942,7 @@ class _SuccessDialog extends StatelessWidget {
                 width: 76,
                 height: 76,
                 decoration: BoxDecoration(
-                  color: AppColors.success.withOpacity(0.14),
+                  color: AppColors.success.withValues(alpha: 0.14),
                   shape: BoxShape.circle,
                 ),
                 child: Center(

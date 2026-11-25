@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/refund_request.dart';
@@ -128,109 +128,104 @@ class _AdminRefundsScreenState extends State<AdminRefundsScreen> {
         }
         final locale = context.watch<LocaleProvider>();
         final refund = _refunds[index];
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+        return Card(
+          margin: const EdgeInsets.only(bottom: 12),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${locale.t('order_ref_code')}: ${refund.orderRefCode}',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Text(_formatDate(refund.createdDate), style: TextStyle(fontSize: 12, color: AppColors.bodyText)),
+                  ],
+                ),
+                if (refund.username != null) Text('${locale.t('customer')}: ${refund.username}', style: TextStyle(color: AppColors.bodyText)),
+                const SizedBox(height: 6),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.subtle,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(refund.reason),
+                ),
+                if (refund.orderItems.isNotEmpty) ...[
+                  const Divider(height: 20),
+                  ...refund.orderItems.map((item) => Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Expanded(
-                              child: Text(
-                                '${locale.t('order_ref_code')}: ${refund.orderRefCode}',
-                                style: const TextStyle(fontWeight: FontWeight.bold),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(4),
+                              child: SizedBox(
+                                width: 44,
+                                height: 44,
+                                child: item.item.image != null
+                                    ? Image.network(
+                                        item.item.image!,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) => Container(color: AppColors.subtle),
+                                      )
+                                    : Container(color: AppColors.subtle),
                               ),
                             ),
-                            Text(_formatDate(refund.createdDate),
-                                style: TextStyle(fontSize: 12, color: AppColors.bodyText)),
-                          ],
-                        ),
-                        if (refund.username != null)
-                          Text('${locale.t('customer')}: ${refund.username}',
-                              style: TextStyle(color: AppColors.bodyText)),
-                        const SizedBox(height: 6),
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: AppColors.subtle,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(refund.reason),
-                        ),
-                        if (refund.orderItems.isNotEmpty) ...[
-                          const Divider(height: 20),
-                          ...refund.orderItems.map((item) => Padding(
-                                padding: const EdgeInsets.only(bottom: 10),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(4),
-                                      child: SizedBox(
-                                        width: 44,
-                                        height: 44,
-                                        child: item.item.image != null
-                                            ? Image.network(
-                                                item.item.image!,
-                                                fit: BoxFit.cover,
-                                                errorBuilder: (_, __, ___) => Container(color: AppColors.subtle),
-                                              )
-                                            : Container(color: AppColors.subtle),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      flex: 3,
-                                      child: Text(
-                                        item.item.titleFor(locale.language),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(fontSize: 13),
-                                      ),
-                                    ),
-                                    if (item.selectColor != null)
-                                      Expanded(
-                                        child: Text(item.selectColor!,
-                                            textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
-                                      ),
-                                    if (item.selectSize != null)
-                                      Expanded(
-                                        child: Text(item.selectSize!,
-                                            textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
-                                      ),
-                                    Expanded(
-                                      child: Text(
-                                        '${locale.t('qty_short')}: ${item.quantity}',
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(fontSize: 12, color: AppColors.bodyText),
-                                      ),
-                                    ),
-                                    Text(
-                                      '${item.totalPrice ?? '-'} ТМТ',
-                                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                                    ),
-                                  ],
-                                ),
-                              )),
-                        ],
-                        const Divider(height: 20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(locale.t('refund_reimbursed'), style: const TextStyle(fontWeight: FontWeight.w600)),
-                            Switch(
-                              value: refund.accepted,
-                              onChanged: (value) => _toggleAccepted(refund, value),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              flex: 3,
+                              child: Text(
+                                item.item.titleFor(locale.language),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 13),
+                              ),
+                            ),
+                            if (item.selectColor != null)
+                              Expanded(
+                                child: Text(item.selectColor!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
+                              ),
+                            if (item.selectSize != null)
+                              Expanded(
+                                child: Text(item.selectSize!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
+                              ),
+                            Expanded(
+                              child: Text(
+                                '${locale.t('qty_short')}: ${item.quantity}',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 12, color: AppColors.bodyText),
+                              ),
+                            ),
+                            Text(
+                              '${item.totalPrice ?? '-'} ТМТ',
+                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                             ),
                           ],
                         ),
-                      ],
+                      )),
+                ],
+                const Divider(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(locale.t('refund_reimbursed'), style: const TextStyle(fontWeight: FontWeight.w600)),
+                    Switch(
+                      value: refund.accepted,
+                      onChanged: (value) => _toggleAccepted(refund, value),
                     ),
-                  ),
-                );
-              },
-            );
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }

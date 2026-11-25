@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
@@ -405,7 +405,7 @@ class _QuantityPill extends StatelessWidget {
               child: HugeIcon(
                 icon: icon,
                 size: 18,
-                color: onTap == null ? AppColors.bodyText.withOpacity(0.4) : AppColors.headingText,
+                color: onTap == null ? AppColors.bodyText.withValues(alpha: 0.4) : AppColors.headingText,
               ),
             ),
           ),
@@ -470,7 +470,7 @@ class _AddButton extends StatelessWidget {
         color: enabled ? AppColors.accent : AppColors.subtle,
         borderRadius: BorderRadius.circular(16),
         boxShadow: enabled
-            ? [BoxShadow(color: AppColors.accent.withOpacity(0.28), blurRadius: 14, offset: const Offset(0, 5))]
+            ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.28), blurRadius: 14, offset: const Offset(0, 5))]
             : const [],
       ),
       child: Material(
@@ -511,7 +511,7 @@ class _AddButton extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.22),
+                              color: Colors.white.withValues(alpha: 0.22),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: AnimatedSwitcher(

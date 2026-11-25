@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -114,7 +114,7 @@ class _BrandCardState extends State<_BrandCard> {
     final fallback = Center(
       child: HugeIcon(
         icon: HugeIcons.strokeRoundedStore01,
-        color: AppColors.accent.withOpacity(0.55),
+        color: AppColors.accent.withValues(alpha: 0.55),
         size: 30,
       ),
     );
@@ -129,7 +129,7 @@ class _BrandCardState extends State<_BrandCard> {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: AppColors.gradientEnd.withOpacity(0.08),
+              color: AppColors.gradientEnd.withValues(alpha: 0.08),
               blurRadius: 14,
               offset: const Offset(0, 5),
             ),

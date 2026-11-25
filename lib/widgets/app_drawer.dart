@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart' show CupertinoSwitch;
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoSwitch;
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -177,12 +177,12 @@ class _DrawerHeader extends StatelessWidget {
       color: AppColors.gradientEnd,
       child: Stack(
         children: [
-          Positioned(
+          const Positioned(
             top: -40,
             right: -34,
             child: _Circle(size: 140, opacity: 0.09),
           ),
-          Positioned(
+          const Positioned(
             bottom: -54,
             left: -30,
             child: _Circle(size: 120, opacity: 0.06),
@@ -212,7 +212,7 @@ class _DrawerHeader extends StatelessWidget {
                     tagline,
                     style: TextStyle(
                       fontFamily: 'Gilroy',
-                      color: Colors.white.withOpacity(0.78),
+                      color: Colors.white.withValues(alpha: 0.78),
                       fontSize: 13,
                     ),
                   ),
@@ -239,7 +239,7 @@ class _Circle extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white.withOpacity(opacity),
+            color: Colors.white.withValues(alpha: opacity),
           ),
         ),
       );
@@ -325,7 +325,7 @@ class _DrawerItem extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: AppColors.accent.withOpacity(0.11),
+                color: AppColors.accent.withValues(alpha: 0.11),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
@@ -349,7 +349,7 @@ class _DrawerItem extends StatelessWidget {
             trailing ??
                 HugeIcon(
                   icon: HugeIcons.strokeRoundedChevronRight,
-                  color: AppColors.bodyText.withOpacity(0.7),
+                  color: AppColors.bodyText.withValues(alpha: 0.7),
                   size: 18,
                 ),
           ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -26,16 +26,12 @@ class PrivacyPolicyScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const HugeIcon(
-                  icon: HugeIcons.strokeRoundedShield01,
-                  size: 56,
-                  color: Colors.grey),
+              const HugeIcon(icon: HugeIcons.strokeRoundedShield01, size: 56, color: Colors.grey),
               const SizedBox(height: 16),
               Text(locale.t('privacy_open_hint'), textAlign: TextAlign.center),
               const SizedBox(height: 20),
               ElevatedButton.icon(
-                onPressed: () => launchUrl(Uri.parse(_url),
-                    mode: LaunchMode.externalApplication),
+                onPressed: () => launchUrl(Uri.parse(_url), mode: LaunchMode.externalApplication),
                 icon: const HugeIcon(icon: HugeIcons.strokeRoundedExternalLink),
                 label: Text(locale.t('drawer_privacy')),
               ),

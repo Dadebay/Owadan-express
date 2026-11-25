@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
 
@@ -88,8 +88,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
 
   void _onSearchChanged(String _) {
     _debounce?.cancel();
-    _debounce =
-        Timer(const Duration(milliseconds: 450), () => _load(reset: true));
+    _debounce = Timer(const Duration(milliseconds: 450), () => _load(reset: true));
   }
 
   void _setFilter(int? value) {
@@ -101,8 +100,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
     final newValue = !review.visible;
     final i = _items.indexWhere((r) => r.id == review.id);
     if (i == -1) return;
-    setState(() =>
-        _items[i] = review.copyWith(visible: newValue)); // сразу в интерфейсе
+    setState(() => _items[i] = review.copyWith(visible: newValue)); // сразу в интерфейсе
     try {
       await _service.setVisible(review.id, newValue);
       _service.getStats().then((s) {
@@ -126,13 +124,10 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
         title: Text(locale.t('delete_review')),
         content: Text(locale.t('delete_review_confirm')),
         actions: [
-          TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: Text(locale.t('cancel'))),
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(locale.t('cancel'))),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: Text(locale.t('delete'),
-                style: const TextStyle(color: AppColors.danger)),
+            child: Text(locale.t('delete'), style: const TextStyle(color: AppColors.danger)),
           ),
         ],
       ),
@@ -145,8 +140,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
       _service.getStats().then((s) {
         if (mounted) setState(() => _stats = s);
       });
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(locale.t('review_deleted'))));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(locale.t('review_deleted'))));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
@@ -169,8 +163,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
               top: 4,
               right: 4,
               child: IconButton(
-                icon: const HugeIcon(
-                    icon: HugeIcons.strokeRoundedCancel01, color: Colors.white),
+                icon: const HugeIcon(icon: HugeIcons.strokeRoundedCancel01, color: Colors.white),
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ),
@@ -191,14 +184,11 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
           slivers: [
             SliverToBoxAdapter(child: _buildHeader(locale)),
             if (_items.isEmpty && _loading)
-              const SliverFillRemaining(
-                  child: Center(child: CircularProgressIndicator()))
+              const SliverFillRemaining(child: Center(child: CircularProgressIndicator()))
             else if (_items.isEmpty && _error != null)
-              SliverFillRemaining(
-                  child: Center(child: Text('${locale.t('error')}: $_error')))
+              SliverFillRemaining(child: Center(child: Text('${locale.t('error')}: $_error')))
             else if (_items.isEmpty)
-              SliverFillRemaining(
-                  child: Center(child: Text(locale.t('nothing_found'))))
+              SliverFillRemaining(child: Center(child: Text(locale.t('nothing_found'))))
             else
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
@@ -206,8 +196,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
                   delegate: SliverChildBuilderDelegate(
                     (context, index) {
                       if (index >= _items.length) {
-                        WidgetsBinding.instance
-                            .addPostFrameCallback((_) => _load());
+                        WidgetsBinding.instance.addPostFrameCallback((_) => _load());
                         return const Padding(
                           padding: EdgeInsets.all(16),
                           child: Center(child: CircularProgressIndicator()),
@@ -242,17 +231,14 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
           if (stats != null)
             Row(
               children: [
-                _StatBox(
-                    label: locale.t('stat_total'), value: '${stats.total}'),
+                _StatBox(label: locale.t('stat_total'), value: '${stats.total}'),
                 const SizedBox(width: 8),
                 _StatBox(
                   label: locale.t('average_rating'),
                   value: stats.average != null ? '★ ${stats.average}' : '—',
                 ),
                 const SizedBox(width: 8),
-                _StatBox(
-                    label: locale.t('hidden_reviews'),
-                    value: '${stats.hidden}'),
+                _StatBox(label: locale.t('hidden_reviews'), value: '${stats.hidden}'),
               ],
             ),
           const SizedBox(height: 12),
@@ -271,8 +257,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
             child: Row(
               children: [
                 _filterChip(locale.t('all_messages'), null),
-                for (var star = 5; star >= 1; star--)
-                  _filterChip('$star ★', star),
+                for (var star = 5; star >= 1; star--) _filterChip('$star ★', star),
                 _filterChip(locale.t('hidden_reviews'), 0),
               ],
             ),
@@ -287,9 +272,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: ChoiceChip(
-        label: Text(label,
-            style: TextStyle(
-                color: selected ? Colors.white : AppColors.headingText)),
+        label: Text(label, style: TextStyle(color: selected ? Colors.white : AppColors.headingText)),
         selected: selected,
         onSelected: (_) => _setFilter(value),
       ),
@@ -314,16 +297,9 @@ class _StatBox extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text(label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white, fontSize: 12)),
+            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 12)),
             const SizedBox(height: 4),
-            Text(value,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 17)),
+            Text(value, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 17)),
           ],
         ),
       ),
@@ -371,9 +347,7 @@ class _ReviewCard extends StatelessWidget {
                 InkWell(
                   borderRadius: BorderRadius.circular(6),
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                        builder: (_) =>
-                            ProductDetailScreen(slug: r.product!.slug)),
+                    MaterialPageRoute(builder: (_) => ProductDetailScreen(slug: r.product!.slug)),
                   ),
                   child: Row(
                     children: [
@@ -382,10 +356,7 @@ class _ReviewCard extends StatelessWidget {
                         child: SizedBox(
                           width: 40,
                           height: 40,
-                          child: r.product!.image != null
-                              ? Image.network(r.product!.image!,
-                                  fit: BoxFit.cover)
-                              : Container(color: AppColors.subtle),
+                          child: r.product!.image != null ? Image.network(r.product!.image!, fit: BoxFit.cover) : Container(color: AppColors.subtle),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -394,16 +365,10 @@ class _ReviewCard extends StatelessWidget {
                           r.product!.titleFor(language),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontSize: 13,
-                              color: AppColors.accent,
-                              fontWeight: FontWeight.w600),
+                          style: const TextStyle(fontSize: 13, color: AppColors.accent, fontWeight: FontWeight.w600),
                         ),
                       ),
-                      const HugeIcon(
-                          icon: HugeIcons.strokeRoundedChevronRight,
-                          size: 18,
-                          color: AppColors.accent),
+                      const HugeIcon(icon: HugeIcons.strokeRoundedChevronRight, size: 18, color: AppColors.accent),
                     ],
                   ),
                 ),
@@ -413,12 +378,9 @@ class _ReviewCard extends StatelessWidget {
                   const HugeIcon(icon: HugeIcons.strokeRoundedUser, size: 16),
                   const SizedBox(width: 4),
                   Expanded(
-                    child: Text(r.username,
-                        style: const TextStyle(fontWeight: FontWeight.bold)),
+                    child: Text(r.username, style: const TextStyle(fontWeight: FontWeight.bold)),
                   ),
-                  Text(_formatDate(r.createdDate),
-                      style:
-                          TextStyle(fontSize: 11, color: AppColors.bodyText)),
+                  Text(_formatDate(r.createdDate), style: TextStyle(fontSize: 11, color: AppColors.bodyText)),
                 ],
               ),
               const SizedBox(height: 6),
@@ -426,9 +388,7 @@ class _ReviewCard extends StatelessWidget {
                 children: List.generate(
                   5,
                   (i) => HugeIcon(
-                    icon: i < r.rating.round()
-                        ? HugeIcons.strokeRoundedStar
-                        : HugeIcons.strokeRoundedStar,
+                    icon: i < r.rating.round() ? HugeIcons.strokeRoundedStar : HugeIcons.strokeRoundedStar,
                     size: 18,
                     color: Colors.amber,
                   ),
@@ -450,8 +410,7 @@ class _ReviewCard extends StatelessWidget {
                       onTap: () => onOpenImage(r.images[i]),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
-                        child: Image.network(r.images[i],
-                            width: 64, height: 64, fit: BoxFit.cover),
+                        child: Image.network(r.images[i], width: 64, height: 64, fit: BoxFit.cover),
                       ),
                     ),
                   ),
@@ -460,26 +419,17 @@ class _ReviewCard extends StatelessWidget {
               const Divider(height: 18),
               Row(
                 children: [
-                  HugeIcon(
-                      icon: r.visible
-                          ? HugeIcons.strokeRoundedEye
-                          : HugeIcons.strokeRoundedEyeOff,
-                      size: 18,
-                      color: AppColors.bodyText),
+                  HugeIcon(icon: r.visible ? HugeIcons.strokeRoundedEye : HugeIcons.strokeRoundedEyeOff, size: 18, color: AppColors.bodyText),
                   const SizedBox(width: 6),
                   Text(
-                    r.visible
-                        ? locale.t('review_visible')
-                        : locale.t('review_hidden'),
+                    r.visible ? locale.t('review_visible') : locale.t('review_hidden'),
                     style: TextStyle(fontSize: 13, color: AppColors.bodyText),
                   ),
                   Switch(value: r.visible, onChanged: (_) => onToggleVisible()),
                   const Spacer(),
                   IconButton(
                     tooltip: locale.t('delete_review'),
-                    icon: const HugeIcon(
-                        icon: HugeIcons.strokeRoundedDelete02,
-                        color: AppColors.danger),
+                    icon: const HugeIcon(icon: HugeIcons.strokeRoundedDelete02, color: AppColors.danger),
                     onPressed: onDelete,
                   ),
                 ],
