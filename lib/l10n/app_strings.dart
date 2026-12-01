@@ -676,6 +676,11 @@ class AppStrings {
       'ru': 'Вы уверены, что хотите выйти?',
       'tk': 'Çykmak isleýändigiňize ynanýarsyňyzmy?',
     },
+    'delete_account': {'ru': 'Удалить аккаунт', 'tk': 'Hasaby pozmak'},
+    'delete_account_confirm': {
+      'ru': 'Ваш аккаунт и все данные будут удалены. Продолжить?',
+      'tk': 'Hasabyňyz we ähli maglumatlaryňyz pozular. Dowam etmelimi?',
+    },
 
     // Профиль
     'edit_profile': {

@@ -15,6 +15,11 @@ class ApiConfig {
   static const String googleWebClientId =
       '388147779780-ceniic71fnk5rbji41p1t6lrphd4ivn0.apps.googleusercontent.com';
 
+  /// iOS OAuth client in the same Google Cloud project as the backend client.
+  /// The Firebase plist belongs to a separate project used for push messaging.
+  static const String googleIosClientId =
+      '388147779780-5nurbuhvm9o1khl26a8lv6d9ubhok4gv.apps.googleusercontent.com';
+
   /// Статистика Matomo на нашем сервере (см. инструкцию по установке).
   static const String matomoUrl = 'https://owadanexpress.com.tm/stats';
 

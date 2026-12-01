@@ -44,7 +44,7 @@ class ProfileScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(locale.t('logout_confirm')),
+        title: Text(locale.t('delete_account_confirm')),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -52,7 +52,7 @@ class ProfileScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: Text(locale.t('logout')),
+            child: Text(locale.t('delete_account')),
           ),
         ],
       ),
@@ -205,7 +205,7 @@ class ProfileScreen extends StatelessWidget {
           ),
           if (!isGuest)
             _LogoutButton(
-              label: locale.t('logout'),
+              label: locale.t('delete_account'),
               onTap: () => _logout(context),
             ),
         ],

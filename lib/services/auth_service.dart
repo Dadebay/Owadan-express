@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart' show debugPrint, kDebugMode, kIsWeb;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, debugPrint, defaultTargetPlatform, kDebugMode, kIsWeb;
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -39,6 +40,9 @@ class AuthService {
   // разницы нет. Поэтому передаём serverClientId только на Android/iOS.
   GoogleSignIn? _googleSignInInstance;
   GoogleSignIn get _googleSignIn => _googleSignInInstance ??= GoogleSignIn(
+        clientId: !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS
+            ? ApiConfig.googleIosClientId
+            : null,
         serverClientId: kIsWeb ? null : ApiConfig.googleWebClientId,
         scopes: ['email', 'profile'],
       );
@@ -127,6 +131,8 @@ class AuthService {
     } on PlatformException catch (e) {
       _googleLog(
           step, 'Platform code: ${e.code}; message: ${e.message ?? 'none'}',
+          level: 'error');
+      _googleLog(step, 'Platform details: ${e.details ?? 'none'}',
           level: 'error');
       // Ошибка самого Google на телефоне (до сервера не дошло).
       // ApiException: 10 — подпись приложения (SHA-1) или пакет не совпадают

@@ -325,6 +325,8 @@ const Map<String, String> appStringsEn = {
   'change_password': 'Change password',
   'logout': 'Sign out',
   'logout_confirm': 'Are you sure you want to sign out?',
+  'delete_account': 'Delete account',
+  'delete_account_confirm': 'Your account and all your data will be deleted. Continue?',
   'edit_profile': 'Edit profile',
   'no_email_warning':
       'Add your email address in Edit profile. If you forget your password, you can use it to recover your account. Without an email address, you cannot recover your Owadan Express account.',
